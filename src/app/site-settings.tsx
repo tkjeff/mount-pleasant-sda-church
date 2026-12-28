@@ -5,17 +5,17 @@ useEffect(()=>{fetch("/api/public").then(r=>r.json()).then(j=>setS(j.content?.fi
 const cleanColor=(v:any,d:string)=>{const h=String(v||"");const m=h.match(/^#([0-9a-f]{6})$/i);if(!m)return d;const n=parseInt(m[1],16),r=n>>16&255,g=n>>8&255,b=n&255;return(g>r+25&&g>b+25)?d:h};
 const cleanName=(v:any)=>{const t=String(v||"").replace(/\?entity-.*?\?canonical_name=.*?\?/g,"Seventh-day Adventist Church").replace(/[?]/g,"").trim();return t||"Seventh-day Adventist Church"};
 export function HeaderBrand(){const s=useSettings();return <a href="/" className="flex items-center gap-3.5">
-<span className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full bg-white shadow-[0_6px_20px_rgba(0,0,0,.4)] ring-2 ring-[#6EE7B7]"><img src="/logo.png" alt="Church logo" className="h-full w-full object-contain"/></span>
+<span className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full bg-white shadow-[0_6px_20px_rgba(0,0,0,.4)] ring-2 ring-[#D8B66B]"><img src="/logo.png" alt="Mount Pleasant SDA Church logo" className="h-full w-full object-contain"/></span>
 <span className="leading-none"><b style={{color:"#ffffff"}} className="serif block text-[27px] font-semibold tracking-[.03em]">Mount Pleasant</b>
-<span className="my-1.5 block h-px w-full bg-gradient-to-r from-[#6EE7B7] via-[#F0C48A]/70 to-transparent"/>
-<small style={{color:"#F0C48A"}} className="block text-[9.5px] font-black uppercase tracking-[.24em]">Seventh-day Adventist Church</small></span></a>}
+<span className="my-1.5 block h-px w-full bg-gradient-to-r from-[#D8B66B] via-[#C7B4D8]/70 to-transparent"/>
+<small style={{color:"#D8B66B"}} className="block text-[9.5px] font-black uppercase tracking-[.24em]">Seventh-day Adventist Church</small></span></a>}
 export function FooterInfo(){const s=useSettings();return <>
 <div><div className="flex items-center gap-3"><img src={"/logo.png"} alt="" style={{width:Number(s.logoSize||56),height:Number(s.logoSize||56)}} className="object-contain"/>
 <b className="text-xl text-white">{cleanName(s.churchName)}</b></div>
-<p className="mt-4 leading-relaxed">{s.footerText||"A global church, a local family, sharing the everlasting gospel."}</p></div>
-<div><b className="text-white">Worship Service Times</b><p className="mt-3 whitespace-pre-line leading-loose">{s.serviceTimes||"Sabbath School: 9:00 AM\nDivine Worship: 11:00 AM\nPrayer Meeting: Wed 6:00 PM"}</p></div>
-<div><b className="text-white">Our Address</b><p className="mt-3 whitespace-pre-line leading-loose">{[s.address||"175 Waller Avenue, Mt Pleasant, Harare, Zimbabwe",s.phone||"077 434 6918",s.email||"contact@mpsdachurch.org"].filter(Boolean).join("\n")}</p>
-{s.whatsapp&&<a target="_blank" href={"https://wa.me/"+String(s.whatsapp).replace(/\D/g,"")} className="mt-4 inline-block rounded-full bg-[#6EE7B7] px-6 py-3 font-black text-[#030A18]">WhatsApp Church</a>}</div></>}
+<p className="mt-4 leading-relaxed">{s.footerText||"Sharing Christ's Love Through Service and Fellowship."}</p></div>
+<div><b className="text-white">Worship Service Times</b><p className="mt-3 whitespace-pre-line leading-loose">{s.serviceTimes||"Sabbath School: Saturdays 9:00 AM\nDivine Worship: Saturdays 11:00 AM"}</p></div>
+<div><b className="text-white">Our Address</b><p className="mt-3 whitespace-pre-line leading-loose">{[s.address||"175 Waller Avenue, Mt Pleasant, Harare, Zimbabwe",s.phone||"077 434 6918",s.email||"contact@mpsdachurch.org",s.mediaEmail||"media@mpsdachurch.org"].filter(Boolean).join("\n")}</p>
+<a target="_blank" href={"https://wa.me/"+String(s.whatsapp||"+263771707165").replace(/\D/g,"")} className="mt-4 inline-block rounded-full bg-[#D8B66B] px-6 py-3 font-black text-[#24152A]">WhatsApp {s.whatsapp||"+263 77 170 7165"}</a></div></>}
 
 export function FooterWrap({children}:any){const s=useSettings();return <footer style={{background:cleanColor(s.darkColor,"#030A18")}} className="text-emerald-50">{children}</footer>}
 

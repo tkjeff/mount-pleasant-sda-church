@@ -2,7 +2,7 @@ import {Txt} from "../cms-intro";import {init,sql} from "@/lib/cms";export const
 import CmsItems from "../cms-items";
 const cats:any[]=[
 ["Nurture and Discipleship","Growing believers of every age into mature followers of Jesus.",[
-["Sabbath School","The heartbeat of Adventist Bible study every Saturday morning, with classes for children, youth and adults studying the quarterly lesson together.","Bible study classes, mission offerings, fellowship, outreach planning"],
+["Sabbath School","Engaging Bible study and spiritual growth for all age groups every Saturday morning through quarterly lessons.","Children, youth and adult classes · Saturday 9:00 AM"],
 ["Childrens Ministries","Nurturing children from birth to 14 into a loving, serving relationship with Jesus through Sabbath School, Vacation Bible School and family worship resources.","Childrens Sabbath School, VBS, child protection, parent training"],
 ["Youth Ministries","Empowering young people to live for Christ through Adventurers, Pathfinders, Ambassadors, Young Adults and Public Campus Ministries.","Pathfinder camporees, youth congresses, campus associations, leadership training"],
 ["Family Ministries","Strengthening marriages, parenting and family worship, because strong families build strong churches.","Couples retreats, premarital counselling, parenting seminars"],

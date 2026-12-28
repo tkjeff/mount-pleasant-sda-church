@@ -3,7 +3,7 @@ const DEF=[["About Us","/churches"],["Plan Your Visit","/visit"],["Our Beliefs",
 export default function Nav(){const s=useSettings();const path=usePathname();const [open,setOpen]=useState(false);
 const links=(s.menuLinks?String(s.menuLinks).split("\n").map((l:string)=>l.split("|").map(x=>x.trim())).filter((l:any)=>l[0]&&l[1]):DEF).filter((l:any)=>l[1]!=="/center-of-hope");
 const size=Number(s.navSize||14);
-const btn=(active:boolean)=>"rounded-full border-2 px-6 py-2.5 font-black tracking-[.25em] text-white transition "+(active?"border-white bg-white/10":"border-white/30 hover:border-white");
+const btn=(active:boolean)=>"rounded-full border-2 px-6 py-2.5 font-black tracking-[.25em] text-white transition "+(active?"border-[#D8B66B] bg-[#4C2854]":"border-white/30 hover:border-[#D8B66B]");
 return <nav className="relative flex items-center gap-2" style={{fontSize:size}}>
 <a href="/" aria-current={path==="/"?"page":undefined} style={{color:"#ffffff"}} className={btn(path==="/")}>{String(s.homeLabel||"").trim()||"HOME"}</a>
 <button type="button" onClick={()=>setOpen(!open)} className={btn(open||links.some((l:any)=>path.startsWith(l[1])))+" cursor-pointer"}>{open?"CLOSE":(String(s.menuLabel||"").trim()||"MENU")} <span className="text-[#6EE7B7]">v</span></button>

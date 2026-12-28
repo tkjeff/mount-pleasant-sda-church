@@ -1,40 +1,119 @@
-import Hero from "./hero";import Countdown from "./countdown";import ContactForm from "./contact-form";import HomeExtra from "./home-extra";import {init,sql} from "@/lib/cms";export const dynamic="force-dynamic";export default async function Home(){let cmsHome:any={};let cmsLoc:any={};try{await init();const rows=await sql()`SELECT key,value FROM content WHERE key IN ('home','location')`;cmsHome=rows.find((r:any)=>r.key==='home')?.value||{};cmsLoc=rows.find((r:any)=>r.key==='location')?.value||{}}catch{}const O=(n:string,d:number)=>{const a=cmsLoc.pages?.home||String(cmsHome.sectionOrder||"").split(",").map((x:string)=>x.trim()).filter(Boolean);const i=a.indexOf(n);return i<0?d:i+1};const HID=(n:string)=>cmsLoc.hidden?.["home:"+n]==="yes";const SH=(n:string):any=>{const k="home:"+n;const sh=cmsLoc.shape?.[k]||"rounded";const w=cmsLoc.width?.[k]||"full";const al=cmsLoc.align?.[k]||"center";return{borderRadius:cmsLoc.radius?.[k]!=null?Number(cmsLoc.radius[k])+"px":sh==="square"||sh==="flat"?0:sh==="pill"?"999px":sh==="arch"?"999px 999px 24px 24px":"24px",boxShadow:sh==="soft"?"0 24px 60px rgba(5,46,22,.22)":undefined,overflow:sh==="flat"?undefined:"hidden",maxWidth:cmsLoc.widthPct?.[k]?cmsLoc.widthPct[k]+"%":w==="boxed"?"1300px":w==="narrow"?"860px":undefined,width:w==="full"?"100%":"calc(100% - 32px)",marginLeft:al==="left"?"16px":"auto",marginRight:al==="right"?"16px":"auto"}};return <main className="bg-white text-[#030A18]" style={{display:"contents"}}>
-<div data-loc="hero" style={{order:O("hero",1),display:HID("hero")?"none":undefined,...SH("hero")}}><Hero/></div><div data-loc="countdown" style={{order:O("countdown",2),display:HID("countdown")?"none":undefined,...SH("countdown")}}>{cmsHome.showCountdown!=="no"&&<Countdown/>}</div><div data-loc="homeExtra" style={{order:O("homeExtra",3),display:HID("homeExtra")?"none":undefined,...SH("homeExtra")}}>{cmsHome.showHomeExtra!=="no"&&<HomeExtra/>}</div>
-<section className="mx-auto grid max-w-[1500px] gap-10 px-6 py-16 lg:grid-cols-[1.2fr_.8fr_1fr]" data-loc="welcome" style={{order:O("welcome",4),display:cmsHome.showWelcome==="no"||HID("welcome")?"none":undefined,...SH("welcome")}}>
-<div><p className="font-extrabold tracking-widest text-[#6EE7B7]">{cmsHome.welcomeKicker||"WELCOME HOME"}</p><h2 data-edit="welcomeTitle" className="mt-3 text-5xl font-normal leading-tight text-[#030A18]">{cmsHome.welcomeTitle||<>A Church Family<br/>for Everyone</>}</h2>
-<p data-edit="welcomeText" className="mt-5 text-lg leading-loose text-slate-600">{cmsHome.welcomeText||"We are a community of believers committed to following Jesus, studying the Bible, and serving our community. Whether you are exploring faith or looking for a church home, there is a place for you here."}</p>
-<a href="/churches" className="mt-7 inline-block rounded-full bg-[#0F766E] px-7 py-3.5 font-black text-white">Learn More About Us</a></div>
-<div className="rounded-3xl bg-[#ffffff] p-8"><h3 className="text-2xl font-black text-[#030A18]">{cmsHome.serviceTimesTitle||"Service Times"}</h3>
-{(cmsHome.serviceTimes?String(cmsHome.serviceTimes).split(String.fromCharCode(10)).map((l:string)=>{const a=l.split("|").map((x:string)=>x.trim());return [a[0],a.slice(1).join(" | ")]}).filter((x:any)=>x[0]):[["Sabbath School","Saturdays | 9:00 AM"],["Divine Worship","Saturdays | 11:00 AM"],["Prayer Meeting","Wednesdays | 6:00 PM"]]).map((s:any)=><div key={s[0]} className="mt-6 border-b border-emerald-100 pb-5"><b className="text-lg text-[#0F766E]">{s[0]}</b><p className="mt-1 text-slate-600">{s[1]}</p></div>)}
-<a href="/churches" className="mt-7 inline-block font-black text-[#6EE7B7]">Plan Your Visit</a></div>
-<img data-edit="prayingImage" src={cmsHome.prayingImage||"/praying.jpg"} alt="Church family praying" className="h-full min-h-[380px] w-full rounded-3xl object-cover motion-img"/>
-</section>
-<section className="mx-auto max-w-[1500px] px-6 py-10" data-loc="ministries" style={{order:O("ministries",5),display:cmsHome.showMinistries==="no"||HID("ministries")?"none":undefined,...SH("ministries")}}><div className="text-center"><p className="font-extrabold tracking-widest text-[#6EE7B7]">{cmsHome.ministriesKicker||"GET CONNECTED"}</p><h2 className="mt-3 text-5xl font-normal text-[#030A18]">{cmsHome.ministriesTitle||"Our Ministries"}</h2><div className="mx-auto mt-4 h-1 w-24 rounded bg-[#6EE7B7]"/></div>
-<div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{(cmsHome.ministryCards?String(cmsHome.ministryCards).split("\n").map((l:string)=>l.split("|").map((x:string)=>x.trim())).filter((x:any)=>x[0]):[["Children Ministries","Helping children know and love Jesus.","/bible-study.jpg"],["Youth Ministries","Empowering youth to live for Christ.","/choir.jpg"],["Womens Ministries","Encouraging women in faith and service.","/praying.jpg"],["Mens Ministries","Building strong, godly men.","/preaching.jpg"],["Family Ministries","Strengthening families in Christ.","/hero.jpg"],["Health Ministries","Promoting wholistic health and wellness.","/church.jpg"],["Music Ministry","Worship through music and praise.","/choir.jpg"],["Community Services","Serving our community with love.","/hero.jpg"]]).map(m=><a key={m[0]} href="/departments" className="overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-sm"><img src={m[2]} alt={m[0]} className="h-48 w-full object-cover motion-img"/><div className="p-6"><b className="text-xl text-[#030A18]">{m[0]}</b><p className="mt-2 leading-relaxed text-slate-600">{m[1]}</p><p className="mt-4 font-black text-[#6EE7B7]">Learn More</p></div></a>)}</div></section>
-<section className="mx-auto grid max-w-[1500px] gap-10 px-6 py-16 lg:grid-cols-2" data-loc="sermonsEvents" style={{order:O("sermonsEvents",6),display:cmsHome.showSermonsEvents==="no"||HID("sermonsEvents")?"none":undefined,...SH("sermonsEvents")}}>
-<div><p className="font-extrabold tracking-widest text-[#6EE7B7]">{cmsHome.sermonsKicker||"LATEST SERMONS"}</p><h2 className="mt-3 text-5xl font-normal text-[#030A18]">{cmsHome.sermonsTitle||"Be Inspired by Gods Word"}</h2>
-<div className="relative mt-8 overflow-hidden rounded-3xl"><img src={cmsHome.sermonImage||"/preaching.jpg"} alt="Pastor preaching" className="h-80 w-full object-cover motion-img"/><div className="absolute inset-0 flex items-center justify-center"><span className="flex h-20 w-20 items-center justify-center rounded-full bg-white/90 text-3xl text-[#0F766E]">Play</span></div></div>
-<b className="mt-6 block text-2xl text-[#030A18]">{cmsHome.sermonCardTitle||"The Power of Prayer"}</b><p className="mt-2 text-slate-600">Pastor | Sabbath Sermon</p><a href="/resources" className="mt-5 inline-block rounded-full bg-[#0F766E] px-7 py-3.5 font-black text-white">View All Sermons</a></div>
-<div><p className="font-extrabold tracking-widest text-[#6EE7B7]">{cmsHome.eventsKicker||"UPCOMING EVENTS"}</p><h2 className="mt-3 text-5xl font-normal text-[#030A18]">{cmsHome.eventsTitle||"Join Us"}</h2>
-{(cmsHome.eventCards?String(cmsHome.eventCards).split("\n").map((l:string)=>l.split("|").map((x:string)=>x.trim())).filter((x:any)=>x[0]):[["SAB","Sabbath Worship Service","Every Saturday | 9:00 AM"],["WED","Prayer Meeting","Every Wednesday | 6:00 PM"],["YTH","Youth Sabbath","Special youth-led worship"],["COM","Community Outreach","Serving our neighbours with love"]]).map(e=><a key={e[1]} href="/events" className="mt-6 flex gap-5 rounded-3xl border border-emerald-100 bg-[#ffffff] p-6"><span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#0F766E] font-black text-white">{e[0]}</span><span><b className="text-xl text-[#030A18]">{e[1]}</b><p className="mt-1 text-slate-600">{e[2]}</p></span></a>)}
-<a href="/events" className="mt-7 inline-block rounded-full bg-[#0F766E] px-7 py-3.5 font-black text-white">View All Events</a></div>
-</section><section className="bg-[#ffffff]" data-loc="faith" style={{order:O("faith",7),display:cmsHome.showFaith==="no"||HID("faith")?"none":undefined,...SH("faith")}}><div className="mx-auto max-w-[1500px] px-6 py-16"><div className="text-center"><p className="font-extrabold tracking-widest text-[#6EE7B7]">{cmsHome.faithKicker||"FAITH IN ACTION"}</p><h2 className="mt-3 text-5xl font-normal text-[#030A18]">{cmsHome.faithTitle||"Serving God. Serving People."}</h2></div>
-<div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{(cmsHome.faithCards?String(cmsHome.faithCards).split("\n").map((l:string)=>l.split("|").map((x:string)=>x.trim())).filter((x:any)=>x[0]):[["Bible Study","Grow deeper in Gods Word.","/bible-study.jpg","/beliefs"],["Prayer Ministry","We believe in the power of prayer.","/praying.jpg","/prayer"],["Community Outreach","Making a difference together.","/hero.jpg","/departments"],["Health and Wellness","Living life to the fullest.","/church.jpg","/departments"]]).map(m=><a key={m[0]} href={m[3]} className="overflow-hidden rounded-3xl bg-white shadow-sm"><img src={m[2]} alt={m[0]} className="h-52 w-full object-cover motion-img"/><div className="p-6"><b className="text-xl text-[#030A18]">{m[0]}</b><p className="mt-2 text-slate-600">{m[1]}</p><p className="mt-4 font-black text-[#6EE7B7]">Learn More</p></div></a>)}</div></div></section>
-<section className="relative overflow-hidden" data-loc="cta" style={{order:O("cta",8),display:cmsHome.showCta==="no"||HID("cta")?"none":undefined,...SH("cta")}}><img src="/hero.jpg" alt="Church family" className="absolute inset-0 h-full w-full object-cover motion-img"/><div className="absolute inset-0 bg-[#030A18]/70"/>
-<div className="relative mx-auto max-w-[1500px] px-6 py-24 text-center text-white"><h2 className="text-6xl font-normal">{cmsHome.ctaTitle||"There is a Place for You Here"}</h2>
-<p className="mx-auto mt-5 max-w-2xl text-xl leading-relaxed text-emerald-50">{cmsHome.ctaText||"No matter where you are in your journey, you are welcome here. Come as you are, and experience the love of Jesus."}</p>
-<div className="mt-9 flex flex-wrap justify-center gap-4"><a href="/churches" className="rounded-full bg-white px-8 py-4 font-black text-[#0F766E]">Plan Your Visit</a><a href="/prayer" className="rounded-full border-2 border-white px-8 py-4 font-black">Request Prayer</a></div></div></section>
-<section className="bg-white px-6 py-14 text-center" data-loc="verse" style={{order:O("verse",9),display:cmsHome.showVerse==="no"||HID("verse")?"none":undefined,...SH("verse")}}><p className="serif mx-auto max-w-4xl text-3xl italic leading-relaxed text-[#030A18]">{cmsHome.verseText||"For where two or three gather in my name, there am I with them."}</p><p className="mt-4 font-extrabold tracking-widest text-[#6EE7B7]">{cmsHome.verseRef||"MATTHEW 18:20"}</p></section>{/* ONEVOICE27 HOME */}
-<section className="relative bg-[#030A18] px-6 py-20 text-white" data-loc="impact" style={{order:O("impact",10),display:cmsHome.showImpact==="no"||HID("impact")?"none":undefined,...SH("impact")}}><div className="mx-auto max-w-[1300px]">
-<p className="font-extrabold tracking-[.3em] text-emerald-300">{cmsHome.impactKicker||"FEATURED MISSION"}</p>
-<img src="/onevoice27-logo.png" alt="OneVoice27 Mission for All" className="mt-5 w-[min(90vw,520px)] rounded-2xl bg-white p-4"/>
-<h2 className="mt-6 max-w-3xl text-5xl font-normal leading-tight">{cmsHome.impactTitle||"All Things New: Hope Starts Here"}</h2>
-<p className="mt-5 max-w-3xl text-xl leading-relaxed text-emerald-100">In September 2027, 2,000 years after Jesus baptism, Adventists in every nation will proclaim Christ together with one voice. Mount Pleasant joins Impact Zimbabwe 2027 with Mount Pleasant preaching sites planned in our territory.</p>
-<div className="mt-10 grid gap-5 md:grid-cols-3">
-<img src="/onevoice27-zim.jpg" alt="OneVoice27 launch Zimbabwe" className="h-72 w-full rounded-t-[6rem] rounded-b-3xl object-cover motion-img"/>
-<img src="/impact-zim.jpg" alt="Impact Zimbabwe 2027" className="h-72 w-full rounded-t-[6rem] rounded-b-3xl object-cover motion-img"/>
-<img src="/event-pathfinder.jpg" alt="Zimbabwe Pathfinders in mission" className="h-72 w-full rounded-t-[6rem] rounded-b-3xl object-cover motion-img"/>
-</div>
-<div className="mt-8 flex flex-wrap gap-4"><a href="/events" className="rounded-full bg-white px-8 py-4 font-black text-[#0F766E]">OneVoice27 and Events</a><a href="/blog" className="rounded-full border-2 border-white px-8 py-4 font-black">Latest News</a><a href="/prayer" className="rounded-full border-2 border-white px-8 py-4 font-black">Join 40 Days of Prayer</a></div>
-</div></section><div data-loc="newsletter" style={{order:O("newsletter",11),display:HID("newsletter")?"none":undefined,...SH("newsletter")}}>{cmsHome.showNewsletter!=="no"&&<ContactForm newsletter/>}</div></main>}
+import Hero from "./hero";
+import Countdown from "./countdown";
+import ContactForm from "./contact-form";
+export const dynamic="force-dynamic";
 
+const ministries=[
+["Community Services","Sharing Christ's love through community service, health education, humanitarian assistance, and food and clothing ministry.","/hero.jpg"],
+["Sabbath School","Engaging Bible study and spiritual growth for all age groups every Saturday morning through quarterly lessons.","/mount-pleasant/sabbath-school.jpg"],
+["Health Ministry","Promoting the Adventist health message through plant-based nutrition, natural remedies, and whole-person well-being.","/church.jpg"],
+["Youth Ministry","Supporting the spiritual, mental and physical development of young people through Pathfinder activities.","/event-pathfinder.jpg"],
+["Pathfinders","Camping, honours, marching, Bible study and community service for children and young people.","/event-pathfinder.jpg"],
+["Adventist Education","Wholistic education that develops mind, body and spirit for service.","/mount-pleasant/bible-study.jpg"],
+["Literature Ministry","Sharing Bible truth through Christian books, magazines and personal witness.","/mount-pleasant/podcast.jpg"],
+["Personal Ministries","Equipping church members to give Bible studies and share the everlasting gospel.","/bible-study.jpg"]
+] as const;
+
+const ways=[
+"Join Sabbath Community Service",
+"Support the Food & Clothing Ministry",
+"Participate in Health Ministry Events",
+"Help with Bible Study Programs",
+"Support Adventist Education",
+"Join the Literature Ministry",
+"Assist Youth & Pathfinder Programs"
+];
+
+const testimonials=[
+["Mrs Sarah Moyo","The Sabbath School lessons are enlightening and give me practical truth for the week."],
+["Mr John Dube","The health ministry's wholistic approach has helped our family care for body, mind and spirit."],
+["Ms Linda Chikanga","My Bible study group deepened my understanding of the Three Angels' Messages."],
+["Mr Tinashe Moyo","The Pathfinder club is helping children learn Christian values, leadership and service."],
+["Mrs Grace Ndlovu","I found Sabbath truth, warm fellowship and thoughtful doctrinal teaching here."]
+] as const;
+
+export default async function Home(){
+  return <main>
+    <div data-loc="hero"><Hero/></div>
+
+    <section className="px-6 py-8">
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-6 border-y border-[#D8B66B]/70 py-7 md:flex-row md:items-center md:justify-between">
+        <div>
+          <p className="font-black uppercase tracking-[.28em] text-[#4C2854]">Sabbath Announcement</p>
+          <h2 className="mt-2 text-3xl text-[#24152A]">All are welcome to worship with us</h2>
+          <p className="mt-2 text-[#665D69]">Sabbath School 9:00 AM · Divine Worship 11:00 AM · 175 Waller Avenue, Mt Pleasant</p>
+        </div>
+        <a href="/visit" className="shrink-0 rounded-full bg-[#351B3D] px-7 py-4 text-center font-black text-white">Plan Your Visit</a>
+      </div>
+    </section>
+
+    <section className="mx-auto max-w-[1400px] px-6 py-16">
+      <div className="grid gap-8 lg:grid-cols-[1.15fr_.85fr]">
+        <div>
+          <p className="font-black uppercase tracking-[.28em] text-[#4C2854]">Welcome Home</p>
+          <h2 className="mt-3 max-w-3xl text-5xl lg:text-6xl">Faith for the whole person</h2>
+          <p className="mt-6 max-w-2xl text-lg leading-loose text-[#665D69]">
+            Mount Pleasant Seventh-day Adventist Church is committed to sharing the Three Angels' Messages and preparing people for Christ's soon return, ministering to the whole person physically, mentally and spiritually.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="/churches" className="rounded-full bg-[#351B3D] px-7 py-4 font-black text-white">About the Church</a>
+            <a href="/beliefs" className="rounded-full border-2 border-[#4C2854] px-7 py-4 font-black text-[#351B3D]">Our Beliefs</a>
+          </div>
+        </div>
+        <img src="/mount-pleasant/bible-study.jpg" alt="Church members studying the Bible together" className="min-h-[380px] w-full rounded-[2rem] object-cover shadow-xl"/>
+      </div>
+    </section>
+
+    <section className="mx-auto max-w-[1400px] px-6 py-12">
+      <div className="grid gap-px overflow-hidden rounded-[2rem] bg-[#D8B66B]/60 sm:grid-cols-2 lg:grid-cols-4">
+        {[["500","Bible Studies Given"],["1500","Church Members"],["300","Pathfinder Activities"],["2000","Community Service Hours"]].map(([n,label])=>
+          <div key={label} className="bg-[#FFFaf1] px-6 py-10 text-center"><b className="serif text-5xl text-[#351B3D]">{n}</b><p className="mt-2 font-black uppercase tracking-[.12em] text-[#665D69]">{label}</p></div>)}
+      </div>
+    </section>
+
+    <section className="mx-auto max-w-[1400px] px-6 py-16">
+      <div className="flex items-end justify-between gap-6">
+        <div><p className="font-black uppercase tracking-[.28em] text-[#4C2854]">Get Connected</p><h2 className="mt-3 text-5xl">Our Ministries</h2></div>
+        <a href="/departments" className="hidden rounded-full border-2 border-[#4C2854] px-6 py-3 font-black text-[#351B3D] sm:block">View All</a>
+      </div>
+      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {ministries.map(([title,text,image])=><a href="/departments" key={title} className="overflow-hidden rounded-[1.5rem] border border-[#4C2854]/10 bg-[#FFFaf1] shadow-lg">
+          <img src={image} alt={title} className="h-44 w-full object-cover"/>
+          <div className="p-6"><h3 className="text-2xl">{title}</h3><p className="mt-3 text-[#665D69]">{text}</p></div>
+        </a>)}
+      </div>
+    </section>
+
+    <section className="bg-[#351B3D] px-6 py-16 text-white">
+      <div className="mx-auto max-w-[1400px]">
+        <p className="font-black uppercase tracking-[.28em] text-[#D8B66B]">Seven Ways to Serve</p>
+        <h2 className="mt-3 text-5xl text-white">Share God's Love</h2>
+        <div className="mt-10 grid gap-px overflow-hidden border border-[#D8B66B]/40 bg-[#D8B66B]/30 md:grid-cols-2">
+          {ways.map((way,i)=><div key={way} className="flex gap-5 bg-[#351B3D] px-6 py-5"><span className="serif text-2xl text-[#D8B66B]">{String(i+1).padStart(2,"0")}</span><p className="font-bold text-white">{way}</p></div>)}
+        </div>
+      </div>
+    </section>
+
+    <section className="mx-auto max-w-[1400px] px-6 py-16">
+      <div className="text-center"><p className="font-black uppercase tracking-[.28em] text-[#4C2854]">Church Family Stories</p><h2 className="mt-3 text-5xl">What Members Say</h2></div>
+      <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {testimonials.map(([name,quote])=><blockquote key={name} className="rounded-[1.5rem] border border-[#4C2854]/10 bg-[#FFFaf1] p-7 shadow-lg">
+          <p className="serif text-xl italic leading-relaxed text-[#351B3D]">“{quote}”</p><cite className="mt-5 block not-italic font-black text-[#665D69]">{name}</cite>
+        </blockquote>)}
+      </div>
+    </section>
+
+    <section className="relative overflow-hidden">
+      <img src="/mount-pleasant/choir.jpg" alt="Mount Pleasant church worship" className="absolute inset-0 h-full w-full object-cover"/>
+      <div className="absolute inset-0 bg-[#24152A]/78"/>
+      <div className="relative mx-auto max-w-[1400px] px-6 py-20 text-center text-white">
+        <p className="font-black uppercase tracking-[.28em] text-[#D8B66B]">Join Us This Sabbath</p>
+        <h2 className="mt-3 text-5xl text-white">There is a place for you here</h2>
+        <p className="mx-auto mt-5 max-w-2xl text-lg text-white/90">Sabbath School at 9:00 AM · Divine Worship at 11:00 AM<br/>175 Waller Avenue, Mt Pleasant, Harare</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3"><a href="/visit" className="rounded-full bg-[#D8B66B] px-8 py-4 font-black text-[#24152A]">Plan Your Visit</a><a href="/prayer" className="rounded-full border-2 border-white px-8 py-4 font-black text-white">Request Prayer</a></div>
+      </div>
+    </section>
+
+    <section className="px-6 py-8"><ContactForm newsletter/></section>
+  </main>;
+}

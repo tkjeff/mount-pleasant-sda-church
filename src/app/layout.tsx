@@ -6,6 +6,7 @@ const links=[["Home","/"],["About Us","/churches"],["Plan Your Visit","/visit"],
 export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body>
 <DesignVars/><SmallBlocks/><LayoutBlocks header={<header className="fixed inset-x-0 top-0 z-[100] text-white"><div className="mx-auto flex max-w-[1500px] flex-wrap items-center justify-between gap-4 px-6 py-5 lg:px-16">
 <HeaderBrand/>
+<div className="hidden text-center lg:block"><p className="text-[10px] font-black uppercase tracking-[.22em] text-[#D8B66B]">Sabbath</p><p className="mt-1 text-xs font-bold text-white">School 9:00 AM · Worship 11:00 AM</p></div>
 <Nav/></div></header>} chatbot={<Chatbot/>} sticky={<Sticky/>} footer={<>
 <section className="bg-white px-6 py-16">{/* MOUNT PLEASANT FOOTER CTA */}<div className="mx-auto flex max-w-[1300px] flex-wrap items-center justify-between gap-8 rounded-[2.5rem] bg-gradient-to-r from-[#030A18] to-[#0F766E] px-10 py-12 text-white shadow-2xl">
 <div><p className="font-black tracking-[.3em] text-emerald-200">JOIN US THIS SABBATH</p><h2 className="serif mt-3 text-4xl lg:text-5xl">You Belong Here.</h2></div>

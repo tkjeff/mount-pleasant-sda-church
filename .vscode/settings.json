@@ -1,0 +1,68 @@
+{
+  "chat.tools.edits.autoApprove": {
+    "**/*": false,
+    "src/**": true,
+    "public/**": true,
+    "**/.github/**": true,
+    "**/.env*": false,
+    "**/.github/agents/**": false,
+    "**/.github/hooks/**": false,
+    "**/.github/copilot/settings.json": false,
+    "**/.github/copilot/settings.local.json": false,
+    "**/.github/skills/**": false
+  },
+  "chat.tools.terminal.autoApprove": {
+    "/(?:\\.env|DATABASE_URL|GEMINI_API_KEY|\\$env:|\\b(?:printenv|TOKEN|PASSWORD|PASSWD|SECRET)\\b|\\bGet-ChildItem\\s+Env:)/i": {
+      "approve": false,
+      "matchCommandLine": true
+    },
+    "/(?:^|[;&|]\\s*|&\\s*)(?:Remove-Item|rm|del|rmdir|erase|rd|unlink|git\\s+rm|git\\s+restore|git\\s+reset|git\\s+clean|git\\s+checkout\\s+--)(?:\\s|$)/i": {
+      "approve": false,
+      "matchCommandLine": true
+    },
+    "/(?:^|[;&|]\\s*|&\\s*)(?:npm\\s+(?:install|i|ci)|pnpm\\s+(?:install|add|dlx)|yarn\\s+(?:install|add|dlx)|bun\\s+(?:install|add|x)|npx|bunx|pip(?:3)?\\s+(?:install|download)|winget\\s+install|choco\\s+install|scoop\\s+install|cargo\\s+install|go\\s+install|Invoke-WebRequest|Invoke-RestMethod|Start-BitsTransfer|wget|git\\s+(?:clone|fetch|pull)|gh\\s+release\\s+download)(?:\\s|$)/i": {
+      "approve": false,
+      "matchCommandLine": true
+    },
+    "/\\bgit\\s+push\\b/i": {
+      "approve": false,
+      "matchCommandLine": true
+    },
+    "/\\bgit\\s+commit\\b.*(?:--amend|--no-verify|--no-gpg-sign)/i": {
+      "approve": false,
+      "matchCommandLine": true
+    },
+    "/^git\\s+add\\s+(?:-A|--all|-u|--update|-p|--patch|\\.)(?:\\s|$)/i": {
+      "approve": false,
+      "matchCommandLine": true
+    },
+    "/\\bvercel\\b.*(?:--prod\\b|\\bdeploy\\b|\\balias\\b|\\bdomains?\\b|\\bproject\\s+(?:settings|add|remove|link)\\b|\\b(?:protection|security)\\b)/i": {
+      "approve": false,
+      "matchCommandLine": true
+    },
+    "/^vercel\\s+logs(?!\\s+requests\\s+--json\\s+--fields\\s+requestMethod,httpStatus,environment\\s+--records-only$)/i": {
+      "approve": false,
+      "matchCommandLine": true
+    },
+    "/^curl(?:\\.exe)?\\b(?!\\s+-I\\s+https:\\/\\/mount-pleasant-sda-church\\.vercel\\.app(?:\\/[^\\s?]*)?$)/i": {
+      "approve": false,
+      "matchCommandLine": true
+    },
+    "curl": null,
+    "git status": true,
+    "git log": true,
+    "/^git diff --(?:stat|check)(?:\\s|$)/i": true,
+    "ls": true,
+    "dir": true,
+    "Get-ChildItem": true,
+    "/^Get-Content\\b(?!.*(?:\\.env|DATABASE_URL|GEMINI_API_KEY|\\*|\\?))/i": true,
+    "/^Select-String\\b(?!.*(?:\\.env|DATABASE_URL|GEMINI_API_KEY|\\*|\\?))/i": true,
+    "/^curl(?:\\.exe)?\\s+-I\\s+https:\\/\\/mount-pleasant-sda-church\\.vercel\\.app(?:\\/[^\\s?]*)?$/i": true,
+    "npm run build": true,
+    "git add": true,
+    "git commit": true,
+    "vercel ls": true,
+    "vercel inspect": true,
+    "/^vercel\\s+logs\\s+requests\\s+--json\\s+--fields\\s+requestMethod,httpStatus,environment\\s+--records-only$/i": true
+  }
+}

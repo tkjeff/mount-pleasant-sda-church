@@ -9,7 +9,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;min-height:100vh;overflow-x:hidden;padding-top:96px;background:var(--ivory);color:var(--ink);font-family:Manrope,Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 body::before{content:"";position:fixed;inset:-4%;z-index:-2;background:url("/hero.jpg") center 42%/cover no-repeat;animation:mountPleasantDrift 18s ease-in-out infinite alternate;will-change:transform}
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(36,21,42,.38),rgba(36,21,42,.16) 46%,rgba(36,21,42,.52))}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(36,21,42,.38),rgba(36,21,42,.28) 46%,rgba(36,21,42,.52))}
 @keyframes mountPleasantDrift{from{transform:scale(1.05) translate(-1%,0)}to{transform:scale(1.16) translate(1.5%,-1.5%)}}
 @media(prefers-reduced-motion:reduce){body::before{animation:none}*{scroll-behavior:auto!important}}
 h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;color:var(--ink);letter-spacing:-.025em}

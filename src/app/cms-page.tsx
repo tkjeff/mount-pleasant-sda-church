@@ -2,7 +2,7 @@
 import {useEffect,useState} from "react";
 export default function CmsPage({k,def,children}:any){const [v,setV]=useState<any>(def);
 useEffect(()=>{fetch("/api/public").then(r=>r.json()).then(j=>{const c=j.content?.find((x:any)=>x.key===k)?.value;if(c)setV({...def,...c})}).catch(()=>{})},[k]);
-return <main className="bg-white text-[#030A18]">
+return <main>
 <section className="relative w-full overflow-hidden"><img src={v.heroImage||"/church.jpg"} alt="" className="absolute inset-0 h-full w-full object-cover"/>
 <div className="absolute inset-0 bg-gradient-to-r from-[#030A18]/95 to-[#030A18]/40"/>
 <div className="relative mx-auto max-w-[1500px] px-6 py-32 sm:px-10 lg:px-16 text-white"><p className="font-extrabold tracking-[.35em] text-emerald-300">{v.kicker||"MOUNT PLEASANT SDA CHURCH"}</p>

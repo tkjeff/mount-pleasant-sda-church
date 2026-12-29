@@ -30,7 +30,7 @@ const Line=()=><div className="mx-auto h-12 w-1 bg-emerald-200"/>;
 export default function Leadership(){const [v,setV]=useState<any>(def);
 useEffect(()=>{fetch("/api/public").then(r=>r.json()).then(j=>{const c=j.content?.find((x:any)=>x.key==="leadership")?.value;if(c)setV({...def,...c,leaders:c.leaders?.length?c.leaders:def.leaders})}).catch(()=>{})},[]);
 const by=(l:string)=>v.leaders.filter((x:any)=>x.level===l);
-return <main className="bg-[#F6F1E7] text-[#030A18]">
+return <main>
 <section className="relative overflow-hidden"><img src={v.heroImage} alt="" className="absolute inset-0 h-full w-full object-cover"/>
 <div className="absolute inset-0 bg-gradient-to-r from-[#030A18]/95 to-[#030A18]/40"/>
 <div className="relative mx-auto max-w-[1500px] px-6 py-28 text-white"><p className="font-extrabold tracking-[.35em] text-emerald-200">SERVANT LEADERSHIP</p>

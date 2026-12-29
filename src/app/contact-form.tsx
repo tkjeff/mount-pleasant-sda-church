@@ -11,5 +11,5 @@ return <form onSubmit={send} className="mount-pleasant-form mx-auto my-14 grid m
 {input("name",cfg.phName||"e.g. John Moyo")}{input("email",cfg.phEmail||"e.g. john@example.com","email")}
 {!newsletter&&<>{input("phone",cfg.phPhone||"Phone / WhatsApp")}{input("subject",cfg.phSubject||"Subject")}
 <textarea required placeholder={cfg.phMessage||"Your message"} rows={5} value={f.message||""} onChange={e=>setF({...f,message:e.target.value})} className="w-full rounded-xl mount-pleasant-input p-3.5"/></>}
-<button className="rounded-full bg-[#0F766E] px-8 py-4 font-black text-white">{newsletter?cfg.newsBtn||"Subscribe by Email":cfg.contactBtn||"Send Message"}</button>
-{m&&<p className="rounded-xl bg-emerald-100 p-4 font-bold text-[#030A18]">{m}</p>}</form>}
+<button className="rounded-full bg-[#F3C969] px-8 py-4 font-black text-[#24152A]">{newsletter?cfg.newsBtn||"Subscribe by Email":cfg.contactBtn||"Send Message"}</button>
+{m&&<p className="rounded-xl border border-[#C7B4D8] bg-[#351B3D] p-4 font-bold text-[#F5EFE6]">{m}</p>}</form>}

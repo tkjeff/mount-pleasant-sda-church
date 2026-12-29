@@ -20,7 +20,7 @@ return(<main className="mx-auto max-w-7xl px-5 py-16"><p className="font-extrabo
 <label className="font-bold">Category<select className={input} value={f.category} onChange={e=>set("category",e.target.value)}>{["Family","Health","Spiritual","Work","Youth","Thanksgiving","Other"].map(o=><option key={o}>{o}</option>)}</select></label></div>
 <label className="mt-6 block font-bold">Prayer request *<textarea rows={6} className={input} value={f.request} onChange={e=>set("request",e.target.value)} placeholder="Write your request..."/></label>
 <label className="mt-5 flex gap-3 font-semibold"><input type="checkbox" checked={f.share} onChange={e=>set("share",e.target.checked)}/> You may share this with the prayer team / church</label>
-<button onClick={submit} className="mt-8 w-full rounded-full bg-[#0b2a4a] px-7 py-4 text-lg font-black text-white">Submit Prayer Request</button>
-{msg&&<p className="mt-5 rounded-2xl bg-emerald-100 p-4 font-bold text-emerald-900">{msg}</p>}
+<button onClick={submit} className="mt-8 w-full rounded-full bg-[#F3C969] px-7 py-4 text-lg font-black text-[#24152A]">Submit Prayer Request</button>
+{msg&&<p className="mt-5 rounded-2xl border border-[#C7B4D8] bg-[#351B3D] p-4 font-bold text-[#F5EFE6]">{msg}</p>}
 </section></main>)}
 

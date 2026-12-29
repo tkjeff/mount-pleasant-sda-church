@@ -13,7 +13,7 @@ return <main className="relative z-50 grid min-h-[calc(100vh-80px)] lg:grid-cols
 <p className="font-extrabold tracking-[.3em] text-emerald-300">{cfg.loginKicker||"MOUNT PLEASANT SDA CHURCH"}</p>
 <h1 className="mt-4 text-6xl font-normal leading-tight">{cfg.loginHeading1||"Serve the Mission."}<br/>{cfg.loginHeading2||"Manage the Message."}</h1>
 <p className="mt-5 max-w-xl text-xl leading-relaxed text-emerald-100">{cfg.loginIntro||"Update news, events, sermons, pictures and pages for Mount Pleasant SDA Church, preparing for OneVoice27."}</p>
-<div className="mt-8 grid max-w-xl grid-cols-3 gap-4 text-center">{(cfg.loginStats?String(cfg.loginStats).split(String.fromCharCode(10)).map((l:string)=>l.split("|").map((x:string)=>x.trim())).filter((x:any)=>x[0]):[["Mount Pleasant","Mount Pleasant Mission Territory"],["2","Conferences"],["2027","OneVoice27"]]).map((s:any)=><div key={s[1]} className="rounded-3xl bg-white/15 p-4 backdrop-blur"><b className="text-3xl">{s[0]}</b><p className="mt-1 text-sm font-bold text-emerald-100">{s[1]}</p></div>)}</div>
+<div className="mt-8 grid max-w-xl grid-cols-3 gap-4 text-center">{(cfg.loginStats?String(cfg.loginStats).split(String.fromCharCode(10)).map((l:string)=>l.split("|").map((x:string)=>x.trim())).filter((x:any)=>x[0]):[["Mount Pleasant","Mount Pleasant Mission Territory"],["2","Conferences"],["2027","OneVoice27"]]).map((s:any)=><div key={s[1]} className="rounded-3xl border border-[#C7B4D8]/60 bg-[#180A26]/75 p-4 backdrop-blur"><b className="text-3xl">{s[0]}</b><p className="mt-1 text-sm font-bold text-[#F5EFE6]">{s[1]}</p></div>)}</div>
 </div></section>
 
 <section className="relative flex items-center justify-center overflow-hidden bg-[#ffffff] px-5 py-16">
@@ -36,7 +36,7 @@ return <main className="relative z-50 grid min-h-[calc(100vh-80px)] lg:grid-cols
 </div>
 
 <p className="mt-5 min-h-6 text-center font-extrabold text-[#8a6d1f]">{m}</p>
-<button type="button" disabled={busy} onClick={go} className="mt-2 w-full cursor-pointer rounded-full bg-gradient-to-r from-[#0F766E] to-[#6EE7B7] py-4 text-lg font-black text-white shadow-lg transition hover:-translate-y-0.5 disabled:opacity-60">{busy?"Please wait...":(cfg.loginButton||"Login to Dashboard")}</button>
+<button type="button" disabled={busy} onClick={go} className="mt-2 w-full cursor-pointer rounded-full bg-[#F3C969] py-4 text-lg font-black text-[#24152A] shadow-lg transition hover:-translate-y-0.5 disabled:opacity-60">{busy?"Please wait...":(cfg.loginButton||"Login to Dashboard")}</button>
 <p className="mt-3 text-center leading-relaxed text-[#030A18]">Need access? Ask church Admin to add you in Dashboard Users.</p>
 <p className="mt-6 border-t border-emerald-100 pt-5 text-center text-sm font-bold text-[#10294f]">{cfg.loginSecure||"Secure admin access for authorised Mount Pleasant communication team members."}</p>
 </div></section></main>}

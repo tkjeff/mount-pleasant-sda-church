@@ -10,7 +10,7 @@ export default function RootLayout({children}:{children:React.ReactNode}){return
 <Nav/></div></header>} chatbot={<Chatbot/>} sticky={<Sticky/>} footer={<>
 <section className="bg-white px-6 py-16">{/* MOUNT PLEASANT FOOTER CTA */}<div className="mx-auto flex max-w-[1300px] flex-wrap items-center justify-between gap-8 rounded-[2.5rem] bg-gradient-to-r from-[#030A18] to-[#0F766E] px-10 py-12 text-white shadow-2xl">
 <div><p className="font-black tracking-[.3em] text-emerald-200">JOIN US THIS SABBATH</p><h2 className="serif mt-3 text-4xl lg:text-5xl">You Belong Here.</h2></div>
-<div className="flex gap-4"><a href="/visit" className="rounded-full bg-white px-8 py-4 font-black text-[#030A18]">Plan Visit</a><a href="/prayer" className="rounded-full border-2 border-white px-8 py-4 font-black">Prayer</a></div></div></section>
+<div className="flex gap-4"><a href="/visit" className="rounded-full bg-[#F3C969] px-8 py-4 font-black text-[#24152A]">Plan Visit</a><a href="/prayer" className="rounded-full border-2 border-white px-8 py-4 font-black">Prayer</a></div></div></section>
 <FooterWrap><div className="mx-auto grid max-w-[1500px] gap-12 px-6 py-20 md:grid-cols-5">
 
 <FooterLinks/>

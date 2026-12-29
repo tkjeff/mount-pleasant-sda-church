@@ -39,9 +39,9 @@ export default async function Home(){
     <section className="px-6 py-8">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-6 border-y border-[#D8B66B]/70 py-7 md:flex-row md:items-center md:justify-between">
         <div>
-          <p className="font-black uppercase tracking-[.28em] text-[#4C2854]">Sabbath Announcement</p>
-          <h2 className="mt-2 text-3xl text-[#24152A]">All are welcome to worship with us</h2>
-          <p className="mt-2 text-[#665D69]">Sabbath School 9:00 AM · Divine Worship 11:00 AM · 175 Waller Avenue, Mt Pleasant</p>
+          <p className="font-black uppercase tracking-[.28em] text-[#D8B66B]">Sabbath Announcement</p>
+          <h2 className="mt-2 text-3xl text-white">All are welcome to worship with us</h2>
+          <p className="mt-2 text-[#F5EFE6]">Sabbath School 9:00 AM · Divine Worship 11:00 AM · 175 Waller Avenue, Mt Pleasant</p>
         </div>
         <a href="/visit" className="shrink-0 rounded-full bg-[#351B3D] px-7 py-4 text-center font-black text-white">Plan Your Visit</a>
       </div>
@@ -50,14 +50,14 @@ export default async function Home(){
     <section className="mx-auto max-w-[1400px] px-6 py-16">
       <div className="grid gap-8 lg:grid-cols-[1.15fr_.85fr]">
         <div>
-          <p className="font-black uppercase tracking-[.28em] text-[#4C2854]">Welcome Home</p>
+          <p className="font-black uppercase tracking-[.28em] text-[#D8B66B]">Welcome Home</p>
           <h2 className="mt-3 max-w-3xl text-5xl lg:text-6xl">Faith for the whole person</h2>
-          <p className="mt-6 max-w-2xl text-lg leading-loose text-[#665D69]">
+          <p className="mt-6 max-w-2xl text-lg leading-loose text-[#F5EFE6]">
             Mount Pleasant Seventh-day Adventist Church is committed to sharing the Three Angels' Messages and preparing people for Christ's soon return, ministering to the whole person physically, mentally and spiritually.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="/churches" className="rounded-full bg-[#351B3D] px-7 py-4 font-black text-white">About the Church</a>
-            <a href="/beliefs" className="rounded-full border-2 border-[#4C2854] px-7 py-4 font-black text-[#351B3D]">Our Beliefs</a>
+            <a href="/beliefs" className="rounded-full border-2 border-[#C7B4D8] px-7 py-4 font-black text-[#F3C969]">Our Beliefs</a>
           </div>
         </div>
         <img src="/mount-pleasant/bible-study.jpg" alt="Church members studying the Bible together" className="min-h-[380px] w-full rounded-[2rem] object-cover shadow-xl"/>
@@ -73,8 +73,8 @@ export default async function Home(){
 
     <section className="mx-auto max-w-[1400px] px-6 py-16">
       <div className="flex items-end justify-between gap-6">
-        <div><p className="font-black uppercase tracking-[.28em] text-[#4C2854]">Get Connected</p><h2 className="mt-3 text-5xl">Our Ministries</h2></div>
-        <a href="/departments" className="hidden rounded-full border-2 border-[#4C2854] px-6 py-3 font-black text-[#351B3D] sm:block">View All</a>
+        <div><p className="font-black uppercase tracking-[.28em] text-[#D8B66B]">Get Connected</p><h2 className="mt-3 text-5xl">Our Ministries</h2></div>
+        <a href="/departments" className="hidden rounded-full border-2 border-[#C7B4D8] px-6 py-3 font-black text-[#F3C969] sm:block">View All</a>
       </div>
       <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {ministries.map(([title,text,image])=><a href="/departments" key={title} className="overflow-hidden rounded-[1.5rem] border border-[#4C2854]/10 bg-[#FFFaf1] shadow-lg">
@@ -95,7 +95,7 @@ export default async function Home(){
     </section>
 
     <section className="mx-auto max-w-[1400px] px-6 py-16">
-      <div className="text-center"><p className="font-black uppercase tracking-[.28em] text-[#4C2854]">Church Family Stories</p><h2 className="mt-3 text-5xl">What Members Say</h2></div>
+      <div className="text-center"><p className="font-black uppercase tracking-[.28em] text-[#D8B66B]">Church Family Stories</p><h2 className="mt-3 text-5xl">What Members Say</h2></div>
       <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {testimonials.map(([name,quote])=><blockquote key={name} className="rounded-[1.5rem] border border-[#4C2854]/10 bg-[#FFFaf1] p-7 shadow-lg">
           <p className="serif text-xl italic leading-relaxed text-[#351B3D]">“{quote}”</p><cite className="mt-5 block not-italic font-black text-[#665D69]">{name}</cite>
